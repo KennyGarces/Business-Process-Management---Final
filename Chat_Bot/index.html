@@ -1,0 +1,256 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AutoBot - Asistente Inteligente de Cotizaciones</title>
+    <link rel="stylesheet" href="style.css">
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+</head>
+<body>
+    <div class="app-container">
+        <!-- Sidebar Premium -->
+        <div class="sidebar">
+            <div class="sidebar-header">
+                <div class="logo-container">
+                    <div class="logo-icon">
+                        <i class="fas fa-robot"></i>
+                    </div>
+                    <div class="logo-text">
+                        <span class="logo-main">AutoBot</span>
+                        <span class="logo-sub">AI Assistant</span>
+                    </div>
+                </div>
+                <button class="new-chat-btn" onclick="resetChat()">
+                    <i class="fas fa-plus"></i>
+                    <span>Nueva Conversación</span>
+                </button>
+            </div>
+
+            <div class="sidebar-stats">
+                <div class="stat-card">
+                    <div class="stat-icon">
+                        <i class="fas fa-car"></i>
+                    </div>
+                    <div class="stat-info">
+                        <span class="stat-number">24</span>
+                        <span class="stat-label">Vehículos</span>
+                    </div>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-icon">
+                        <i class="fas fa-tags"></i>
+                    </div>
+                    <div class="stat-info">
+                        <span class="stat-number" id="historialCount">0</span>
+                        <span class="stat-label">Cotizaciones</span>
+                    </div>
+                </div>
+            </div>
+
+            <div class="quick-actions">
+                <h3>Acciones Rápidas</h3>
+                <div class="action-buttons">
+                    <button class="action-btn" onclick="selectType('carro')">
+                        <i class="fas fa-car"></i>
+                        <span>Carros</span>
+                    </button>
+                    <button class="action-btn" onclick="selectType('moto')">
+                        <i class="fas fa-motorcycle"></i>
+                        <span>Motos</span>
+                    </button>
+                    <button class="action-btn" onclick="selectType('camioneta')">
+                        <i class="fas fa-truck"></i>
+                        <span>Camionetas</span>
+                    </button>
+                </div>
+            </div>
+        </div>
+
+        <!-- Área Principal Ultra Moderna -->
+        <div class="chat-main">
+            <!-- Header con Gradiente -->
+            <div class="chat-header">
+                <div class="header-content">
+                    <div class="header-info">
+                        <div class="status-indicator">
+                            <div class="status-dot"></div>
+                            <span>En línea</span>
+                        </div>
+                        <div class="header-title">
+                            <h1>Asistente de Cotizaciones</h1>
+                            <p>Te ayudo a encontrar el vehículo perfecto</p>
+                        </div>
+                    </div>
+                    <div class="header-actions">
+                        <button class="header-btn" onclick="verHistorial()">
+                            <i class="fas fa-history"></i>
+                            <span>Historial</span>
+                        </button>
+                        <button class="header-btn" onclick="mostrarAyuda()">
+                            <i class="fas fa-question-circle"></i>
+                            <span>Ayuda</span>
+                        </button>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Mensajes con Diseño Premium -->
+            <div class="chat-messages" id="chatMessages">
+                <div class="welcome-container">
+                    <div class="welcome-card">
+                        <div class="welcome-icon">
+                            <i class="fas fa-robot"></i>
+                        </div>
+                        <div class="welcome-content">
+                            <h2>¡Hola! Soy AutoBot 🤖</h2>
+                            <p>Tu asistente inteligente para cotizaciones de vehículos. Te ayudo a encontrar las mejores opciones de forma rápida y sencilla.</p>
+                            <div class="welcome-features">
+                                <div class="feature">
+                                    <i class="fas fa-bolt"></i>
+                                    <span>Cotización instantánea</span>
+                                </div>
+                                <div class="feature">
+                                    <i class="fas fa-shield-alt"></i>
+                                    <span>Datos verificados</span>
+                                </div>
+                                <div class="feature">
+                                    <i class="fas fa-clock"></i>
+                                    <span>Disponible 24/7</span>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="message bot-message welcome-message">
+                    <div class="message-avatar">
+                        <div class="avatar-gradient">
+                            <i class="fas fa-robot"></i>
+                        </div>
+                    </div>
+                    <div class="message-content">
+                        <div class="message-header">
+                            <span class="message-sender">AutoBot</span>
+                            <span class="message-time" id="currentTime"></span>
+                        </div>
+                        <div class="message-text">
+                            <strong>¿Qué tipo de vehículo te interesa?</strong>
+                            <p>Selecciona una categoría para comenzar tu cotización personalizada</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Sugerencias Mejoradas -->
+            <div class="suggestions-container" id="suggestions">
+                <div class="suggestion-card" onclick="selectType('carro')">
+                    <div class="suggestion-icon car-icon">
+                        <i class="fas fa-car"></i>
+                    </div>
+                    <div class="suggestion-content">
+                        <h4>Carros</h4>
+                        <p>Sedanes, hatchbacks y deportivos</p>
+                    </div>
+                    <div class="suggestion-arrow">
+                        <i class="fas fa-chevron-right"></i>
+                    </div>
+                </div>
+                <div class="suggestion-card" onclick="selectType('moto')">
+                    <div class="suggestion-icon moto-icon">
+                        <i class="fas fa-motorcycle"></i>
+                    </div>
+                    <div class="suggestion-content">
+                        <h4>Motos</h4>
+                        <p>Deportivas, urbanas y touring</p>
+                    </div>
+                    <div class="suggestion-arrow">
+                        <i class="fas fa-chevron-right"></i>
+                    </div>
+                </div>
+                <div class="suggestion-card" onclick="selectType('camioneta')">
+                    <div class="suggestion-icon truck-icon">
+                        <i class="fas fa-truck"></i>
+                    </div>
+                    <div class="suggestion-content">
+                        <h4>Camionetas</h4>
+                        <p>Pickups, SUVs y 4x4</p>
+                    </div>
+                    <div class="suggestion-arrow">
+                        <i class="fas fa-chevron-right"></i>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Entrada de Mensaje Mejorada -->
+            <div class="chat-input-container">
+                <div class="input-wrapper">
+                    <div class="input-icon">
+                        <i class="fas fa-comment-dots"></i>
+                    </div>
+                    <input type="text" 
+                           id="userInput" 
+                           placeholder="Escribe tu mensaje o pregunta..." 
+                           autocomplete="off">
+                    <div class="input-actions">
+                        <button class="action-icon" onclick="mostrarAyuda()">
+                            <i class="fas fa-question"></i>
+                        </button>
+                        <button class="send-btn" onclick="sendMessage()" id="sendButton">
+                            <i class="fas fa-paper-plane"></i>
+                        </button>
+                    </div>
+                </div>
+                <div class="input-hints">
+                    <span>Prueba con: "Quiero cotizar una moto deportiva" o "Mostrar carros Toyota"</span>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Modal de Ayuda -->
+    <div class="modal-overlay" id="helpModal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h3>Centro de Ayuda</h3>
+                <button class="modal-close" onclick="cerrarAyuda()">
+                    <i class="fas fa-times"></i>
+                </button>
+            </div>
+            <div class="modal-body">
+                <div class="help-section">
+                    <h4>¿Cómo funciona?</h4>
+                    <p>AutoBot te guía paso a paso para cotizar vehículos:</p>
+                    <ol>
+                        <li>Selecciona el tipo de vehículo</li>
+                        <li>Elige marca y modelo</li>
+                        <li>Selecciona el año</li>
+                        <li>Recibe tu cotización detallada</li>
+                    </ol>
+                </div>
+                <div class="help-section">
+                    <h4>Comandos útiles</h4>
+                    <div class="commands-grid">
+                        <div class="command-item">
+                            <span class="command">"historial"</span>
+                            <span class="description">Ver cotizaciones anteriores</span>
+                        </div>
+                        <div class="command-item">
+                            <span class="command">"carro toyota"</span>
+                            <span class="description">Buscar por marca</span>
+                        </div>
+                        <div class="command-item">
+                            <span class="command">"nueva cotización"</span>
+                            <span class="description">Comenzar de nuevo</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script src="database.js"></script>
+    <script src="script.js"></script>
+</body>
+</html>
